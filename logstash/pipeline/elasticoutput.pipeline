@@ -9,6 +9,6 @@ output {
 		hosts => "elasticsearch:9200"
 		index => "%{index_group}-%{+YYYY.MM.dd}"
 		user => "elastic"
-		password => "changeme"
+		password => "${ELASTICSEARCH_PASSWORD}"
 	}
 }
