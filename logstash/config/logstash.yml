@@ -257,5 +257,5 @@ xpack.monitoring.elasticsearch.hosts: ["http://elasticsearch:9200"]
 #xpack.management.logstash.poll_interval: 5s
 
 
-# Weet niet of ik dit echt nodig heb
+# API de métricas (porta 9600); restringir em produção se expuser o host
 http.host: "0.0.0.0"

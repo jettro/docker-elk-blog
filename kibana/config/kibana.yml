@@ -7,7 +7,6 @@ server.host: "0"
 elasticsearch.hosts: [ "http://elasticsearch:9200" ]
 xpack.monitoring.ui.container.elasticsearch.enabled: true
 
-## X-Pack security credentials
+## Credenciais via ELASTICSEARCH_USERNAME / ELASTICSEARCH_PASSWORD no Docker Compose
 #
 elasticsearch.username: elastic
-elasticsearch.password: changeme
