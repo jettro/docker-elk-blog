@@ -7,7 +7,7 @@ services:
       args:
         ELK_VERSION: $ELK_VERSION
     restart: unless-stopped
-    mem_limit: 2g
+    mem_limit: 1536m
     ulimits:
       memlock:
         soft: -1
@@ -24,7 +24,7 @@ services:
       - "9200:9200"
       - "9300:9300"
     environment:
-      ES_JAVA_OPTS: "-Xmx1g -Xms1g"
+      ES_JAVA_OPTS: "-Xmx${ES_HEAP:-512m} -Xms${ES_HEAP:-512m}"
       ELASTIC_PASSWORD: $ES_PASSWORD
     healthcheck:
       test: ["CMD", "curl", "-s", "-f", "-u", "elastic:${ES_PASSWORD}", "http://localhost:9200/_cat/health"]
@@ -41,7 +41,7 @@ services:
       args:
         ELK_VERSION: $ELK_VERSION
     restart: unless-stopped
-    mem_limit: 2g
+    mem_limit: 1536m
     volumes:
       - type: bind
         source: ./logstash/config/logstash.yml
@@ -65,7 +65,7 @@ services:
       - "9600:9600"
     command: --config.reload.automatic
     environment:
-      - "LS_JAVA_OPTS=-Xmx1g -Xms1g"
+      - "LS_JAVA_OPTS=-Xmx${LS_HEAP:-512m} -Xms${LS_HEAP:-512m}"
       - "ELASTICSEARCH_PASSWORD=${ES_PASSWORD}"
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://127.0.0.1:9600/_node/stats"]
@@ -85,7 +85,7 @@ services:
       args:
         ELK_VERSION: $ELK_VERSION
     restart: unless-stopped
-    mem_limit: 1536m
+    mem_limit: 1024m
     volumes:
       - type: bind
         source: ./kibana/config/kibana.yml
@@ -96,6 +96,7 @@ services:
     environment:
       - "ELASTICSEARCH_USERNAME=elastic"
       - "ELASTICSEARCH_PASSWORD=${ES_PASSWORD}"
+      - "NODE_OPTIONS=--max-old-space-size=${KIBANA_NODE_MB:-512}"
     healthcheck:
       test: ["CMD", "curl", "-s", "-f", "http://localhost:5601/login"]
       interval: 30s

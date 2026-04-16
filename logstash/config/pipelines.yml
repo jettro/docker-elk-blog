@@ -78,15 +78,22 @@
 
 
 # Configure all the pipeline components
+# pipeline.workers: por defeito = número de CPUs *por pipeline*; com vários pipelines
+# isso dispara o consumo de CPU. Valor baixo = menos paralelismo, menos RAM/CPU.
 - pipeline.id: main_pipeline
   path.config: "/usr/share/logstash/pipeline/main.pipeline"
   queue.type: persisted
+  pipeline.workers: 2
 - pipeline.id: elasticsearch_pipeline
   path.config: "/usr/share/logstash/pipeline/elasticoutput.pipeline"
+  pipeline.workers: 2
 - pipeline.id: coenradie_pipeline
   path.config: "/usr/share/logstash/pipeline/coenradie.pipeline"
+  pipeline.workers: 2
 - pipeline.id: other_pipeline
   path.config: "/usr/share/logstash/pipeline/other.pipeline"
+  pipeline.workers: 2
 - pipeline.id: deadletter_pipeline
   path.config: "/usr/share/logstash/pipeline/deadletterqueue.pipeline"
+  pipeline.workers: 1
 
